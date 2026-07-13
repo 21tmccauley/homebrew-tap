@@ -1,0 +1,31 @@
+# Homebrew formula for pfy — the source of truth lives here; the release workflow
+# (.github/workflows/release.yml) fills in the version + checksums and commits the
+# rendered copy to the tap repo (21tmccauley/homebrew-tap) as Formula/pfy.rb.
+#
+# Install:  brew install 21tmccauley/tap/pfy
+#
+# The bottle is a PyInstaller onefile binary with the interpreter and every
+# dependency (incl. the private paramify-sdk) baked in — no Python, no auth on the
+# device. It's arch-specific because pydantic-core ships a native wheel.
+class Pfy < Formula
+  desc "Paramify FDE CLI — porcelain workflows + plumbing primitives"
+  homepage "https://github.com/21tmccauley/pfy"
+  version "0.1.0"
+
+  # arm64 only — GitHub retired the Intel macOS runners, so no x86_64 bottle is
+  # built. Add an on_intel branch back here (with its build + sha) if that changes.
+  on_macos do
+    on_arm do
+      url "https://github.com/21tmccauley/pfy/releases/download/v0.1.0/pfy-macos-arm64.tar.gz"
+      sha256 "d8d79aa845d75fc91bf610b1bc2b3cbbbf7c0259916706fca20a55f706a06622"
+    end
+  end
+
+  def install
+    bin.install "pfy"
+  end
+
+  test do
+    assert_match "Paramify FDE CLI", shell_output("#{bin}/pfy --help")
+  end
+end
