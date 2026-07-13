@@ -11,14 +11,14 @@
 class Pfy < Formula
   desc "Paramify FDE CLI — porcelain workflows + plumbing primitives"
   homepage "https://github.com/21tmccauley/pfy"
-  version "0.1.1"
+  version "0.1.2"
 
   # arm64 only — GitHub retired the Intel macOS runners, so no x86_64 bottle is
   # built. Add an on_intel branch back here (with its build + sha) if that changes.
   on_macos do
     on_arm do
-      url "https://github.com/21tmccauley/pfy/releases/download/v0.1.1/pfy-macos-arm64.tar.gz"
-      sha256 "efaa580cac8ab184b433f58cb8bc56cb2084fceaaed52c0e1819ad5c29b67a69"
+      url "https://github.com/21tmccauley/pfy/releases/download/v0.1.2/pfy-macos-arm64.tar.gz"
+      sha256 "24dd184c32f0967e415cd0d29f9b5578f9307b0b910b9a25f52e443fa5960dad"
     end
   end
 
