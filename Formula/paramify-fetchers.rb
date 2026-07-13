@@ -1,7 +1,5 @@
-# Paramify fetchers — test-tap build, pinned to a commit on the
-# design/distributable-install branch (no tagged release yet). When a real
-# release exists, restamp: url → the vX.Y.Z tarball, drop `version`, rerun
-# the resource generation (packaging/brew/README.md in the source repo).
+# Paramify fetchers — stamped against the v0.3.0-rc.1 release
+# (packaging/brew/README.md in the source repo has the bump procedure).
 #
 # The TUI (textual) is bundled deliberately: brew is the batteries-included
 # path — it already declares the cloud CLIs, so `paramify tui` must work
@@ -11,9 +9,8 @@ class ParamifyFetchers < Formula
 
   desc "Collect compliance evidence from your infrastructure and upload it to Paramify"
   homepage "https://github.com/21tmccauley/paramify-fetchers-distribute"
-  url "https://github.com/21tmccauley/paramify-fetchers-distribute/archive/648d04e117efec162823700fc530e54cfb88d577.tar.gz"
-  version "0.2.0"
-  sha256 "17e58d50df9de27f0a7525b5e72fae46eb4106d0ed45889c67a6852fe36b24ce"
+  url "https://github.com/21tmccauley/paramify-fetchers-distribute/archive/refs/tags/v0.3.0-rc.1.tar.gz"
+  sha256 "35234a71bdbd0116ee71655afe0885242990a0ddbeb0210d43c6316c690670c8"
   license "GPL-3.0-only"
 
   depends_on "python@3.13"
