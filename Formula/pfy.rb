@@ -4,25 +4,29 @@
 #
 # Install:  brew install 21tmccauley/tap/pfy
 #
-# The bottle is a PyInstaller onefile binary with the interpreter and every
+# The bottle is a PyInstaller onedir bundle with the interpreter and every
 # dependency (incl. the private paramify-sdk) baked in — no Python, no auth on the
-# device. It's arch-specific because pydantic-core ships a native wheel.
+# device. It's arch-specific because pydantic-core ships a native wheel. onedir
+# (not onefile) so startup doesn't pay a re-extract + Gatekeeper re-scan each run.
 class Pfy < Formula
   desc "Paramify FDE CLI — porcelain workflows + plumbing primitives"
   homepage "https://github.com/21tmccauley/pfy"
-  version "0.1.0"
+  version "0.1.1"
 
   # arm64 only — GitHub retired the Intel macOS runners, so no x86_64 bottle is
   # built. Add an on_intel branch back here (with its build + sha) if that changes.
   on_macos do
     on_arm do
-      url "https://github.com/21tmccauley/pfy/releases/download/v0.1.0/pfy-macos-arm64.tar.gz"
-      sha256 "d8d79aa845d75fc91bf610b1bc2b3cbbbf7c0259916706fca20a55f706a06622"
+      url "https://github.com/21tmccauley/pfy/releases/download/v0.1.1/pfy-macos-arm64.tar.gz"
+      sha256 "efaa580cac8ab184b433f58cb8bc56cb2084fceaaed52c0e1819ad5c29b67a69"
     end
   end
 
+  # onedir bundle: the executable needs its sibling _internal/ dir, so install the
+  # whole thing into libexec and expose just the launcher on PATH via a symlink.
   def install
-    bin.install "pfy"
+    libexec.install Dir["*"]
+    bin.install_symlink libexec/"pfy" => "pfy"
   end
 
   test do
