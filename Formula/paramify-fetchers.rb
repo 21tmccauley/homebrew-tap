@@ -1,4 +1,4 @@
-# Paramify fetchers — stamped against the v0.3.0-rc.1 release
+# Paramify fetchers — stamped against the v0.3.0-rc.2 release
 # (packaging/brew/README.md in the source repo has the bump procedure).
 #
 # The TUI (textual) is bundled deliberately: brew is the batteries-included
@@ -9,8 +9,8 @@ class ParamifyFetchers < Formula
 
   desc "Collect compliance evidence from your infrastructure and upload it to Paramify"
   homepage "https://github.com/21tmccauley/paramify-fetchers-distribute"
-  url "https://github.com/21tmccauley/paramify-fetchers-distribute/archive/refs/tags/v0.3.0-rc.1.tar.gz"
-  sha256 "35234a71bdbd0116ee71655afe0885242990a0ddbeb0210d43c6316c690670c8"
+  url "https://github.com/21tmccauley/paramify-fetchers-distribute/archive/refs/tags/v0.3.0-rc.2.tar.gz"
+  sha256 "e29b1926bab307cac9866116227430461eba767a47cde4cdca743647a004c723"
   license "GPL-3.0-only"
 
   depends_on "python@3.13"
